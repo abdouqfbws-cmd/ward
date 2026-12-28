@@ -151,8 +151,20 @@
       margin: 4px 0 16px;
       transition: transform 0.35s ease;
     }
-    .gift.open {
-      transform: scale(1.16) rotate(-6deg);
+    .gift-photo {
+      display: none;
+      width: 100%;
+      max-width: 260px;
+      border-radius: 18px;
+      margin: 8px auto 18px;
+      object-fit: cover;
+      border: 1px solid rgba(238, 180, 194, 0.28);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s ease;
+    }
+    .gift-photo.show {
+      display: block;
+      transform: scale(1.02);
     }
     .prompt {
       margin: 0 0 22px;
@@ -180,7 +192,7 @@
     }
     .secret {
       display: none;
-      margin-top: 20px;
+      margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid rgba(238, 180, 194, 0.18);
       font-size: 21px;
@@ -220,7 +232,9 @@
       </p>
 
       <div class="gift emoji" id="giftIcon">🎁</div>
-      <p class="prompt">هدية صغيرة ومقطع اخترته لك.. افتحه.</p>
+      <img class="gift-photo" id="giftPhoto" src="./gift.jpg" alt="هدية" />
+
+      <p class="prompt">هدية صغيرة اخترتها لك.. افتحها.</p>
       <button class="open-btn" id="openBtn" type="button">افتح هديتك</button>
 
       <div class="secret" id="secretMsg">
@@ -231,10 +245,7 @@
     <div class="footer">بكل محبة وصداقة · 2027</div>
   </main>
 
-  <audio id="music" src="./music.mp3" preload="auto"></audio>
-
   <script>
-    // إنشاء القلوب والورود واللمعان المتحركة في الخلفية
     const floatingLayer = document.getElementById("floatingLayer");
     const emojis = ["❤️", "💗", "💖", "💕", "🌹", "✨", "🤍"];
 
@@ -258,31 +269,21 @@
       setTimeout(() => el.remove(), (duration + 1) * 1000);
     }
 
-    // تعبئة الخلفية فور فتح الصفحة
     for (let i = 0; i < 16; i++) spawnFloat(true);
     setInterval(() => spawnFloat(false), 650);
 
-    // تشغيل الموسيقى وإظهار الرسالة السرية
     const btn = document.getElementById("openBtn");
-    const gift = document.getElementById("giftIcon");
+    const giftIcon = document.getElementById("giftIcon");
+    const giftPhoto = document.getElementById("giftPhoto");
     const secret = document.getElementById("secretMsg");
-    const music = document.getElementById("music");
 
-    btn.addEventListener("click", async () => {
-      gift.textContent = "🎉";
-      gift.classList.add("open");
+    btn.addEventListener("click", () => {
+      giftIcon.style.display = "none";
+      giftPhoto.classList.add("show");
       secret.classList.add("show");
-      btn.textContent = "جاري التشغيل...";
+      btn.textContent = "تم فتح الهدية";
 
-      // دفعة قلوب وورود عند فتح الهدية
       for (let i = 0; i < 10; i++) spawnFloat(false);
-
-      try {
-        music.currentTime = 0;
-        await music.play();
-      } catch (e) {
-        btn.textContent = "افتح هديتك";
-      }
     });
   </script>
 </body>
