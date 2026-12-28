@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى صديقي.. كل عام وأنت بخير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 36px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168, 44, 78, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #24090f 0%, #140509 55%, #0c0305 100%);
+      color: #efe2dc;
+      font-family: "Amiri", Georgia, serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* طبقة الإيموجي المتحركة في الخلفية */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      filter: drop-shadow(0 0 8px rgba(234, 107, 146, 0.35));
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(var(--drift, 20px)) rotate(22deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(248, 178, 198, 0.32) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(235, 92, 132, 0.28) 1.2px, transparent 1.8px);
+      background-size: 95px 95px, 140px 140px;
+      background-position: 10px 20px, 55px 80px;
+      opacity: 0.55;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .emoji {
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(238, 180, 194, 0.3);
+      background: rgba(58, 16, 26, 0.62);
+      color: #f3c4ce;
+      font-size: 14px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-title {
+      margin: 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1.15;
+      color: #f8ece7;
+    }
+    .script-sub {
+      margin: 6px 0 14px;
+      font-family: "Aref Ruqaa", serif;
+      font-size: 42px;
+      line-height: 1.2;
+      color: #ea6b92;
+      text-shadow: 0 4px 20px rgba(234, 107, 146, 0.32);
+    }
+    .hero-note {
+      margin: 0 0 24px;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(239, 220, 214, 0.9);
+    }
+    .card {
+      width: 100%;
+      border-radius: 26px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(78, 22, 36, 0.78) 0%, rgba(36, 10, 16, 0.95) 100%);
+      border: 1px solid rgba(238, 180, 194, 0.24);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        inset 0 1px 0 rgba(252, 206, 216, 0.24),
+        0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .wish-body {
+      margin: 0 0 20px;
+      font-size: 22px;
+      line-height: 1.72;
+      color: #f4e6e1;
+    }
+    .wish-highlight {
+      margin: 0 0 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(238, 180, 194, 0.18);
+      font-size: 21px;
+      line-height: 1.65;
+      color: #f3c6cf;
+    }
+    .gift {
+      font-size: 72px;
+      line-height: 1;
+      margin: 4px 0 16px;
+      transition: transform 0.35s ease;
+    }
+    .gift.open {
+      transform: scale(1.16) rotate(-6deg);
+    }
+    .prompt {
+      margin: 0 0 22px;
+      font-size: 21px;
+      line-height: 1.5;
+      color: rgba(241, 223, 218, 0.92);
+    }
+    .open-btn {
+      width: 100%;
+      max-width: 265px;
+      padding: 13px 24px;
+      border: 1px solid rgba(255, 205, 218, 0.28);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #cf3f68 0%, #8f1d3e 100%);
+      color: #fff4f1;
+      font-family: "Amiri", Georgia, serif;
+      font-weight: 700;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(143, 29, 62, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .open-btn:active {
+      transform: scale(0.98);
+    }
+    .secret {
+      display: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(238, 180, 194, 0.18);
+      font-size: 21px;
+      line-height: 1.68;
+      color: #f7d3dc;
+    }
+    .secret.show {
+      display: block;
+    }
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 16px;
+      color: rgba(235, 198, 188, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="badge">أخوّة وصداقة · سنة جديدة <span class="emoji">✨</span></div>
+    <h1 class="hero-title">كل عام وأنت<br />الأقرب</h1>
+    <div class="script-sub">يا صديقي العزيز</div>
+    <p class="hero-note">
+      بعض الصداقات تبقى سنداً؛<br />
+      تُثبِّت القلب وتترك أثراً لا يغيب.
+    </p>
+
+    <section class="card">
+      <p class="wish-body">
+        شكراً لأنك كنت دائماً المساحة الآمنة، والضحكة التي تُهوِّن ثِقل الأيام، والحضور الصادق الذي لا يحتاج إلى تفسير. وجودك في حياتي نعمة أعتز بها في كل فصل.
+      </p>
+      <p class="wish-highlight">
+        مع بداية العام الجديد، أتمنى لك أياماً تشبه نقاءك، وراحة بال لا تنقطع، وطريقاً مفتوحاً لكل ما تطمح إليه.
+      </p>
+
+      <div class="gift emoji" id="giftIcon">🎁</div>
+      <p class="prompt">هدية صغيرة ومقطع اخترته لك.. افتحه.</p>
+      <button class="open-btn" id="openBtn" type="button">افتح هديتك</button>
+
+      <div class="secret" id="secretMsg">
+        مهما تغيرت السنوات، ستبقى محبتك في القلب ثابتة، وصداقتنا من أجمل ما مرّ بي <span class="emoji">🤍🤝</span>
+      </div>
+    </section>
+
+    <div class="footer">بكل محبة وصداقة · 2027</div>
+  </main>
+
+  <audio id="music" src="./music.mp3" preload="auto"></audio>
+
+  <script>
+    // إنشاء القلوب والورود واللمعان المتحركة في الخلفية
+    const floatingLayer = document.getElementById("floatingLayer");
+    const emojis = ["❤️", "💗", "💖", "💕", "🌹", "✨", "🤍"];
+
+    function spawnFloat(initial = false) {
+      const el = document.createElement("span");
+      el.className = "float-item";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const size = 16 + Math.random() * 18;
+      const left = Math.random() * 96;
+      const duration = 7 + Math.random() * 6;
+      const drift = (Math.random() * 60 - 30).toFixed(0) + "px";
+
+      el.style.fontSize = size + "px";
+      el.style.left = left + "%";
+      el.style.animationDuration = duration + "s";
+      el.style.setProperty("--drift", drift);
+      el.style.animationDelay = initial ? -(Math.random() * duration) + "s" : "0s";
+
+      floatingLayer.appendChild(el);
+      setTimeout(() => el.remove(), (duration + 1) * 1000);
+    }
+
+    // تعبئة الخلفية فور فتح الصفحة
+    for (let i = 0; i < 16; i++) spawnFloat(true);
+    setInterval(() => spawnFloat(false), 650);
+
+    // تشغيل الموسيقى وإظهار الرسالة السرية
+    const btn = document.getElementById("openBtn");
+    const gift = document.getElementById("giftIcon");
+    const secret = document.getElementById("secretMsg");
+    const music = document.getElementById("music");
+
+    btn.addEventListener("click", async () => {
+      gift.textContent = "🎉";
+      gift.classList.add("open");
+      secret.classList.add("show");
+      btn.textContent = "جاري التشغيل...";
+
+      // دفعة قلوب وورود عند فتح الهدية
+      for (let i = 0; i < 10; i++) spawnFloat(false);
+
+      try {
+        music.currentTime = 0;
+        await music.play();
+      } catch (e) {
+        btn.textContent = "افتح هديتك";
+      }
+    });
+  </script>
+</body>
+</html>
